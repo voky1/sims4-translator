@@ -12,9 +12,10 @@ $ErrorActionPreference = 'Stop'
 
 $Repo = 'huuhungn/sims4-translator'
 # Releases up to v2.3.6 were built while the repository was anhtahaylove/sims4-translator. Their attestations
-# stayed with that owner when the repository moved, so they are checked against the original signer.
+# stayed with that owner when the repository moved, so only releases published before the move are checked
+# against that signer. The publish date comes from GitHub and cannot be set by whoever creates a release.
 $LegacySignerOwner = 'anhtahaylove'
-$LegacySignerRepo = 'anhtahaylove/sims4-translator'
+$LegacyPublishedBefore = [datetimeoffset]'2026-06-08T00:00:00Z'
 $AppName = 'The Sims 4 Translator Plus'
 $Headers = @{
     'User-Agent' = 'sims4-translator-release-verifier'
@@ -130,16 +131,19 @@ if ($VerifyProvenance) {
         Assert-Command 'gh' 'Install GitHub CLI from https://cli.github.com/ and try again.'
         Assert-Command 'cosign' 'Install cosign from https://docs.sigstore.dev/cosign/system_config/installation/ and try again.'
 
-        & gh attestation verify $DownloadZip --repo $Repo
+        $IsLegacyRelease = ([datetimeoffset]$Release.published_at) -lt $LegacyPublishedBefore
+        if ($IsLegacyRelease) {
+            $SignerRepo = "$LegacySignerOwner/sims4-translator"
+            & gh attestation verify $DownloadZip --owner $LegacySignerOwner --signer-workflow "$SignerRepo/.github/workflows/release-build.yml"
+        } else {
+            $SignerRepo = $Repo
+            & gh attestation verify $DownloadZip --repo $Repo --signer-workflow "$SignerRepo/.github/workflows/release-build.yml"
+        }
         if ($LASTEXITCODE -ne 0) {
-            Write-Host "No attestation under $Repo; checking the original signer $LegacySignerRepo."
-            & gh attestation verify $DownloadZip --owner $LegacySignerOwner --signer-repo $LegacySignerRepo
-            if ($LASTEXITCODE -ne 0) {
-                throw 'GitHub artifact attestation verification failed.'
-            }
+            throw "GitHub artifact attestation verification failed (expected signer: $SignerRepo)."
         }
 
-        $IdentityRegex = "^https://github\.com/(huuhungn|anhtahaylove)/sims4-translator/\.github/workflows/release-build\.yml@refs/tags/v$([regex]::Escape($ReleaseVersion))$"
+        $IdentityRegex = "^https://github\.com/$([regex]::Escape($SignerRepo))/\.github/workflows/release-build\.yml@refs/tags/v$([regex]::Escape($ReleaseVersion))$"
         & cosign verify-blob `
             --bundle $DownloadSigstore `
             --certificate-identity-regexp $IdentityRegex `
