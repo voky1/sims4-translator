@@ -33,7 +33,7 @@ Advanced verification is available for release builds created by GitHub Actions:
 scripts\verify_release_download.ps1 -Latest -VerifyProvenance
 ```
 
-For immutable releases, you can also verify the GitHub release attestation:
+For immutable releases published after the repository moved to `huuhungn/sims4-translator`, you can also verify the GitHub release attestation (v2.3.6 and older were published before the move, so use `-VerifyProvenance` alone for them):
 
 ```powershell
 scripts\verify_release_download.ps1 -Latest -VerifyProvenance -VerifyReleaseAttestation

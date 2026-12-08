@@ -156,6 +156,11 @@ class BuildWindowsScriptTests(unittest.TestCase):
         self.assertIn('$ZipName.sigstore.json', script)
         self.assertIn('gh release verify $Tag --repo $Repo', script)
         self.assertIn('gh release verify-asset $Tag $DownloadZip --repo $Repo', script)
+        # Each release trusts exactly one signer; the pre-transfer signer only for releases published before the move.
+        self.assertIn('$LegacyPublishedBefore', script)
+        self.assertIn('--signer-workflow', script)
+        self.assertIn('[regex]::Escape($SignerRepo)', script)
+        self.assertNotIn('(huuhungn|anhtahaylove)', script)
         self.assertIn('gh attestation verify', script)
         self.assertIn('cosign verify-blob', script)
         self.assertIn('--certificate-oidc-issuer', script)
