@@ -10,7 +10,11 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$Repo = 'anhtahaylove/sims4-translator'
+$Repo = 'huuhungn/sims4-translator'
+# Releases up to v2.3.6 were built while the repository was anhtahaylove/sims4-translator. Their attestations
+# stayed with that owner when the repository moved, so they are checked against the original signer.
+$LegacySignerOwner = 'anhtahaylove'
+$LegacySignerRepo = 'anhtahaylove/sims4-translator'
 $AppName = 'The Sims 4 Translator Plus'
 $Headers = @{
     'User-Agent' = 'sims4-translator-release-verifier'
@@ -111,7 +115,7 @@ if ($VerifyReleaseAttestation) {
         $Tag = "v$ReleaseVersion"
         & gh release verify $Tag --repo $Repo
         if ($LASTEXITCODE -ne 0) {
-            throw 'GitHub immutable release attestation verification failed.'
+            throw "GitHub immutable release attestation verification failed. Releases published before the repository moved to $Repo (v2.3.6 and older) cannot be checked this way; use -VerifyProvenance instead."
         }
 
         & gh release verify-asset $Tag $DownloadZip --repo $Repo
@@ -128,10 +132,14 @@ if ($VerifyProvenance) {
 
         & gh attestation verify $DownloadZip --repo $Repo
         if ($LASTEXITCODE -ne 0) {
-            throw 'GitHub artifact attestation verification failed.'
+            Write-Host "No attestation under $Repo; checking the original signer $LegacySignerRepo."
+            & gh attestation verify $DownloadZip --owner $LegacySignerOwner --signer-repo $LegacySignerRepo
+            if ($LASTEXITCODE -ne 0) {
+                throw 'GitHub artifact attestation verification failed.'
+            }
         }
 
-        $IdentityRegex = "^https://github\.com/anhtahaylove/sims4-translator/\.github/workflows/release-build\.yml@refs/tags/v$([regex]::Escape($ReleaseVersion))$"
+        $IdentityRegex = "^https://github\.com/(huuhungn|anhtahaylove)/sims4-translator/\.github/workflows/release-build\.yml@refs/tags/v$([regex]::Escape($ReleaseVersion))$"
         & cosign verify-blob `
             --bundle $DownloadSigstore `
             --certificate-identity-regexp $IdentityRegex `
