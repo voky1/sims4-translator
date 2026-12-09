@@ -1,15 +1,15 @@
 # The Sims 4 Translator Plus
 
-[![Latest release](https://img.shields.io/github/v/release/anhtahaylove/sims4-translator?sort=semver&label=Download)](https://github.com/anhtahaylove/sims4-translator/releases/latest)
-[![CI](https://github.com/anhtahaylove/sims4-translator/actions/workflows/ci.yml/badge.svg)](https://github.com/anhtahaylove/sims4-translator/actions/workflows/ci.yml)
-[![Windows](https://img.shields.io/badge/Windows-10%2B-6ee85c)](https://github.com/anhtahaylove/sims4-translator/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/huuhungn/sims4-translator?sort=semver&label=Download)](https://github.com/huuhungn/sims4-translator/releases/latest)
+[![CI](https://github.com/huuhungn/sims4-translator/actions/workflows/ci.yml/badge.svg)](https://github.com/huuhungn/sims4-translator/actions/workflows/ci.yml)
+[![Windows](https://img.shields.io/badge/Windows-10%2B-6ee85c)](https://github.com/huuhungn/sims4-translator/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2f855a.svg)](LICENSE)
 
 **Vietnamese-first translation studio for Sims 4 mods and packages.**
 
 Open a package, translate the strings, keep Sims tokens safe, validate your release, and export a clean package for testing in Mods.
 
-[Tiếng Việt](README.vi.md) · [Download for Windows](https://github.com/anhtahaylove/sims4-translator/releases/latest) · [Trust & Safety](docs/trust-and-safety.md) · [Docs](docs/README.md) · [Release checklist](docs/release-checklist.md)
+[Tiếng Việt](README.vi.md) · [Download for Windows](https://github.com/huuhungn/sims4-translator/releases/latest) · [Trust & Safety](docs/trust-and-safety.md) · [Docs](docs/README.md) · [Release checklist](docs/release-checklist.md)
 
 > Community project notice: this app is not affiliated with Electronic Arts, Maxis, The Sims, or the original upstream maintainer. It does not include official game artwork, logos, fonts, or assets.
 
@@ -17,7 +17,7 @@ Open a package, translate the strings, keep Sims tokens safe, validate your rele
 
 ## Safe Download And Verification
 
-Only download the app from the official [GitHub Releases](https://github.com/anhtahaylove/sims4-translator/releases/latest) page. The source code is public, Windows builds are checked by GitHub Actions, and each release ZIP includes a matching `.sha256` checksum. Newer releases also include GitHub release attestations and a `.zip.sigstore.json` cosign bundle as separate provenance layers.
+Only download the app from the official [GitHub Releases](https://github.com/huuhungn/sims4-translator/releases/latest) page. The source code is public, Windows builds are checked by GitHub Actions, and each release ZIP includes a matching `.sha256` checksum. Newer releases also include GitHub release attestations and a `.zip.sigstore.json` cosign bundle as separate provenance layers.
 
 Quick verification:
 
@@ -41,20 +41,20 @@ scripts\verify_release_download.ps1 -Latest -VerifyProvenance -VerifyReleaseAtte
 
 This additionally checks GitHub Artifact Attestations, GitHub release attestations, and the Sigstore/cosign bundle attached to the release. The `Release attestation (json)` entry and the `.zip.sigstore.json` asset are intentionally different trust layers, not duplicates. These signatures prove release provenance; they do not replace Windows Authenticode code signing.
 
-For group admins or cautious users: check that the link points to `github.com/anhtahaylove/sims4-translator`, the release has ZIP, `.sha256`, and `.sigstore.json` assets, and the latest `main` CI badge is passing. More details: [Trust & Safety](docs/trust-and-safety.md).
+For group admins or cautious users: check that the link points to `github.com/huuhungn/sims4-translator`, the release has ZIP, `.sha256`, and `.sigstore.json` assets, and the latest `main` CI badge is passing. More details: [Trust & Safety](docs/trust-and-safety.md).
 
 The Windows app is not code-signed yet, so SmartScreen may show a warning. That warning means the executable has low reputation, not that the source or checksum failed.
 Some antivirus engines may also flag unsigned PyInstaller apps with static or ML heuristics; see the source, checksum, GitHub attestation, Sigstore/cosign bundle, and [false-positive review notes](docs/false-positive-submissions.md) before deciding whether to run it.
 
 ## Download In 3 Steps
 
-1. Go to the [latest release](https://github.com/anhtahaylove/sims4-translator/releases/latest).
+1. Go to the [latest release](https://github.com/huuhungn/sims4-translator/releases/latest).
 2. Download the Windows ZIP. The filename looks like `The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip`.
 3. Extract the ZIP, then run `The Sims 4 Translator Plus.exe`.
 
 Do not run the app from inside the ZIP. Extract it first so the app can read its bundled `prefs` and `fonts` folders.
 
-Need help? [Report a problem](https://github.com/anhtahaylove/sims4-translator/issues) or read the [contributing guide](CONTRIBUTING.md).
+Need help? [Report a problem](https://github.com/huuhungn/sims4-translator/issues) or read the [contributing guide](CONTRIBUTING.md).
 
 ## 5-Step Demo
 

@@ -22,8 +22,8 @@ comes from this open-source project.
 
 Use only the official GitHub repository and Releases page:
 
-- Repository: `https://github.com/anhtahaylove/sims4-translator`
-- Releases: `https://github.com/anhtahaylove/sims4-translator/releases/latest`
+- Repository: `https://github.com/huuhungn/sims4-translator`
+- Releases: `https://github.com/huuhungn/sims4-translator/releases/latest`
 
 Each Windows release should include:
 
@@ -85,17 +85,25 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify_release_downl
 Manual verification:
 
 ```powershell
-gh release verify vX.Y.Z --repo anhtahaylove/sims4-translator
-gh release verify-asset vX.Y.Z .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip --repo anhtahaylove/sims4-translator
+gh release verify vX.Y.Z --repo huuhungn/sims4-translator
+gh release verify-asset vX.Y.Z .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip --repo huuhungn/sims4-translator
 ```
 
 ```powershell
-gh attestation verify .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip --repo anhtahaylove/sims4-translator
+gh attestation verify .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip --repo huuhungn/sims4-translator
 ```
 
 ```powershell
-cosign verify-blob --bundle .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip.sigstore.json --certificate-identity "https://github.com/anhtahaylove/sims4-translator/.github/workflows/release-build.yml@refs/tags/vX.Y.Z" --certificate-oidc-issuer "https://token.actions.githubusercontent.com" .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip
+cosign verify-blob --bundle .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip.sigstore.json --certificate-identity "https://github.com/huuhungn/sims4-translator/.github/workflows/release-build.yml@refs/tags/vX.Y.Z" --certificate-oidc-issuer "https://token.actions.githubusercontent.com" .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip
 ```
+
+Releases v2.3.6 and older were built while the repository was
+`anhtahaylove/sims4-translator`, so their provenance names that repository.
+`gh release verify` does not work for them; verify the ZIP with
+`gh attestation verify <zip> --owner anhtahaylove --signer-workflow anhtahaylove/sims4-translator/.github/workflows/release-build.yml`,
+and use `https://github.com/anhtahaylove/sims4-translator/...` as the cosign
+`--certificate-identity`. `verify_release_download.ps1 -VerifyProvenance`
+handles this for you.
 
 This is not the same as Windows Authenticode code signing. It improves
 transparency and supply-chain verification, but Windows SmartScreen can still
@@ -104,7 +112,7 @@ warn until the EXE is signed with a trusted Windows code-signing certificate.
 ## How Admins Can Check A Link Before Approving
 
 1. Confirm the link domain is `github.com`.
-2. Confirm the repository owner/name is `anhtahaylove/sims4-translator`.
+2. Confirm the repository owner/name is `huuhungn/sims4-translator` (old `anhtahaylove/sims4-translator` links redirect there).
 3. Open the release and check that ZIP, `.sha256`, and `.sigstore.json` assets exist.
 4. Check the repository Actions tab or CI badge. The latest `main` CI should be passing.
 5. For newer releases, run `verify_release_download.ps1 -Latest -VerifyProvenance -VerifyReleaseAttestation` from a source checkout.
@@ -160,7 +168,7 @@ For vendor review templates and false-positive submission notes, see
 Trang này giúp admin và người dùng tự kiểm chứng link tải thay vì chỉ tin vào
 lời giới thiệu.
 
-- Chỉ duyệt link từ `github.com/anhtahaylove/sims4-translator`.
+- Chỉ duyệt link từ `github.com/huuhungn/sims4-translator`.
 - Mỗi bản Windows nên có cả file ZIP và file `.sha256`.
 - Người dùng có thể kiểm checksum bằng PowerShell.
 - Source code public nên cộng đồng có thể xem app làm gì.

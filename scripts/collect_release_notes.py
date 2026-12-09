@@ -235,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--write-changelog', action='store_true', help='Insert or replace this version section in CHANGELOG.md and archive active changesets.')
     parser.add_argument('--output', help='Write full GitHub Release notes to this file.')
     parser.add_argument('--date', default=_dt.date.today().isoformat(), help='Date for CHANGELOG.md, default: today.')
-    parser.add_argument('--repo', default='anhtahaylove/sims4-translator', help='GitHub repository used in verification commands.')
+    parser.add_argument('--repo', default='huuhungn/sims4-translator', help='GitHub repository used in verification commands.')
     args = parser.parse_args(argv)
 
     try:

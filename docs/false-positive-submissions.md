@@ -142,10 +142,10 @@ Hello,
 This appears to be a false positive for an open-source Windows desktop app.
 
 Project:
-https://github.com/anhtahaylove/sims4-translator
+https://github.com/huuhungn/sims4-translator
 
 Release:
-https://github.com/anhtahaylove/sims4-translator/releases/tag/vX.Y.Z
+https://github.com/huuhungn/sims4-translator/releases/tag/vX.Y.Z
 
 File:
 The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip
@@ -166,8 +166,11 @@ Build and provenance:
   ML or heuristic detections.
 
 Verification commands:
-gh attestation verify .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip --repo anhtahaylove/sims4-translator
-cosign verify-blob --bundle .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip.sigstore.json --certificate-identity "https://github.com/anhtahaylove/sims4-translator/.github/workflows/release-build.yml@refs/tags/vX.Y.Z" --certificate-oidc-issuer "https://token.actions.githubusercontent.com" .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip
+gh attestation verify .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip --repo huuhungn/sims4-translator
+cosign verify-blob --bundle .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip.sigstore.json --certificate-identity "https://github.com/huuhungn/sims4-translator/.github/workflows/release-build.yml@refs/tags/vX.Y.Z" --certificate-oidc-issuer "https://token.actions.githubusercontent.com" .\The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip
+(For v2.3.6 and older, built before the repository moved: use
+--owner anhtahaylove --signer-workflow anhtahaylove/sims4-translator/.github/workflows/release-build.yml
+instead of --repo, and anhtahaylove/sims4-translator in the certificate identity.)
 
 Please review and reclassify if appropriate.
 ```

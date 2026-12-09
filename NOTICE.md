@@ -6,7 +6,7 @@
 
 - Upstream project: `voky1/sims4-translator`
 - Upstream URL: https://github.com/voky1/sims4-translator
-- Fork URL: https://github.com/anhtahaylove/sims4-translator
+- Fork URL: https://github.com/huuhungn/sims4-translator
 
 This fork keeps the upstream MIT license and preserves the original package and
 translation file compatibility goals. The fork adds stabilization work, async

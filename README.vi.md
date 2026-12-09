@@ -1,15 +1,15 @@
 # The Sims 4 Translator Plus
 
-[![Bản phát hành mới nhất](https://img.shields.io/github/v/release/anhtahaylove/sims4-translator?sort=semver&label=T%E1%BA%A3i%20v%E1%BB%81)](https://github.com/anhtahaylove/sims4-translator/releases/latest)
-[![CI](https://github.com/anhtahaylove/sims4-translator/actions/workflows/ci.yml/badge.svg)](https://github.com/anhtahaylove/sims4-translator/actions/workflows/ci.yml)
-[![Windows](https://img.shields.io/badge/Windows-10%2B-6ee85c)](https://github.com/anhtahaylove/sims4-translator/releases/latest)
+[![Bản phát hành mới nhất](https://img.shields.io/github/v/release/huuhungn/sims4-translator?sort=semver&label=T%E1%BA%A3i%20v%E1%BB%81)](https://github.com/huuhungn/sims4-translator/releases/latest)
+[![CI](https://github.com/huuhungn/sims4-translator/actions/workflows/ci.yml/badge.svg)](https://github.com/huuhungn/sims4-translator/actions/workflows/ci.yml)
+[![Windows](https://img.shields.io/badge/Windows-10%2B-6ee85c)](https://github.com/huuhungn/sims4-translator/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2f855a.svg)](LICENSE)
 
 **Translation Studio ưu tiên Việt hóa cho mod và package The Sims 4.**
 
 Mở package, dịch string, giữ an toàn token của game, kiểm tra trước khi xuất bản, rồi tạo package để test trong thư mục Mods.
 
-[English](README.md) · [Tải bản Windows](https://github.com/anhtahaylove/sims4-translator/releases/latest) · [Trust & Safety](docs/trust-and-safety.md) · [Docs](docs/README.md) · [Checklist phát hành](docs/release-checklist.md)
+[English](README.md) · [Tải bản Windows](https://github.com/huuhungn/sims4-translator/releases/latest) · [Trust & Safety](docs/trust-and-safety.md) · [Docs](docs/README.md) · [Checklist phát hành](docs/release-checklist.md)
 
 > Lưu ý cộng đồng: ứng dụng này không liên kết chính thức với Electronic Arts, Maxis, The Sims hoặc maintainer upstream ban đầu. Repo không chứa artwork, logo, font hoặc asset chính thức của game.
 
@@ -17,7 +17,7 @@ Mở package, dịch string, giữ an toàn token của game, kiểm tra trướ
 
 ## Tải An Toàn Và Tự Kiểm Chứng
 
-Chỉ tải app từ trang [GitHub Releases chính thức](https://github.com/anhtahaylove/sims4-translator/releases/latest). Source code được public, bản Windows được kiểm tra bằng GitHub Actions, và mỗi release ZIP có file `.sha256` đi kèm. Các release mới cũng có GitHub release attestation và bundle cosign `.zip.sigstore.json` như hai lớp provenance riêng.
+Chỉ tải app từ trang [GitHub Releases chính thức](https://github.com/huuhungn/sims4-translator/releases/latest). Source code được public, bản Windows được kiểm tra bằng GitHub Actions, và mỗi release ZIP có file `.sha256` đi kèm. Các release mới cũng có GitHub release attestation và bundle cosign `.zip.sigstore.json` như hai lớp provenance riêng.
 
 Kiểm tra nhanh trên PowerShell:
 
@@ -41,20 +41,20 @@ scripts\verify_release_download.ps1 -Latest -VerifyProvenance -VerifyReleaseAtte
 
 Lệnh này kiểm thêm GitHub Artifact Attestations, GitHub release attestation và bundle Sigstore/cosign đi kèm release. Mục `Release attestation (json)` và file `.zip.sigstore.json` là hai lớp trust khác nhau, không phải file trùng lặp. Đây là bằng chứng provenance của artifact, không thay thế Windows Authenticode code signing.
 
-Dành cho admin group hoặc người muốn kiểm duyệt link: kiểm tra link có trỏ về `github.com/anhtahaylove/sims4-translator`, release có đủ ZIP, `.sha256`, `.sigstore.json`, và badge CI của `main` đang pass. Xem thêm: [Trust & Safety](docs/trust-and-safety.md).
+Dành cho admin group hoặc người muốn kiểm duyệt link: kiểm tra link có trỏ về `github.com/huuhungn/sims4-translator`, release có đủ ZIP, `.sha256`, `.sigstore.json`, và badge CI của `main` đang pass. Xem thêm: [Trust & Safety](docs/trust-and-safety.md).
 
 App Windows hiện chưa code-sign nên SmartScreen có thể cảnh báo. Cảnh báo này thường do file exe chưa có reputation, không đồng nghĩa source hoặc checksum bị sai.
 Một số engine antivirus cũng có thể flag app PyInstaller chưa ký bằng heuristic hoặc ML; hãy xem source, checksum, GitHub attestation, bundle Sigstore/cosign và [ghi chú false-positive](docs/false-positive-submissions.md) trước khi quyết định chạy app.
 
 ## Tải Và Chạy Trong 3 Bước
 
-1. Mở [trang release mới nhất](https://github.com/anhtahaylove/sims4-translator/releases/latest).
+1. Mở [trang release mới nhất](https://github.com/huuhungn/sims4-translator/releases/latest).
 2. Tải bản ZIP cho Windows. Tên file thường có dạng `The-Sims-4-Translator-Plus-vX.Y.Z-windows.zip`.
 3. Giải nén ZIP, rồi chạy `The Sims 4 Translator Plus.exe`.
 
 Không chạy app trực tiếp bên trong file ZIP. Hãy giải nén trước để app đọc được thư mục `prefs` và `fonts` đi kèm.
 
-Bạn cần hỗ trợ? Hãy [báo lỗi hoặc góp ý](https://github.com/anhtahaylove/sims4-translator/issues), hoặc xem [hướng dẫn đóng góp](CONTRIBUTING.md).
+Bạn cần hỗ trợ? Hãy [báo lỗi hoặc góp ý](https://github.com/huuhungn/sims4-translator/issues), hoặc xem [hướng dẫn đóng góp](CONTRIBUTING.md).
 
 ## Cách Dùng Nhanh Trong 5 Bước
 

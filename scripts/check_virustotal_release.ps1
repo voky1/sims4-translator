@@ -15,7 +15,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$Repo = 'anhtahaylove/sims4-translator'
+$Repo = 'huuhungn/sims4-translator'
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot '..')
 $Headers = @{
     'User-Agent' = 'sims4-translator-virustotal-check'
